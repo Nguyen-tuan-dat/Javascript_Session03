@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản lý trả sách</title>
+</head>
+<body>
+    <script>
+        let n = parseInt(prompt("Hôm nay có bao nhiêu lượt trả sách?"));
+        let tongLuotTra = 0;
+        let soLuotTraMuon = 0;
+
+        for (let i = 1; i <= n; i++) {
+            alert("Lượt trả sách thứ " + i);
+            let tenNguoiTra = prompt("Tên người trả:");
+            let tenSach = prompt("Tên sách:");
+            let soNgayMuon;
+            do {
+                soNgayMuon = parseInt(prompt("Số ngày đã mượn thực tế (>= 1):"));
+
+                if (isNaN(soNgayMuon) || soNgayMuon < 1) {
+                    alert("Số ngày không hợp lệ, vui lòng nhập lại!");
+                }
+                
+            } while (isNaN(soNgayMuon) || soNgayMuon < 1);
+            if (soNgayMuon <= 14) {
+                alert("Trả đúng hạn");
+            } else if (soNgayMuon <= 21) {
+                alert("Trả muộn nhẹ\nPhạt nhắc nhở");
+                soLuotTraMuon++;
+            } else {
+                alert("Quá hạn nghiêm trọng\nCần ghi biên bản phạt");
+                soLuotTraMuon++;
+            }
+            tongLuotTra++;
+        }
+        console.log(`
+        --- thống kê ----
+        Tổng số lượt trả sách: ${tongLuotTra}
+        Số lượt trả muộn (≥ 15 ngày):${soLuotTraMuon}
+        `);
+    </script>
+</body>
+</html>

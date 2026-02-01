@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+         let n = parseInt(prompt("Hôm nay có bao nhiêu lượt mượn sách?"));
+        let tongLuotMuon = 0;
+        for (let i = 1; i <= n; i++) {
+            alert("Lượt mượn thứ " + i);
+            let tenNguoiMuon = prompt("Tên người mượn:");
+            let tenSach = prompt("Tên sách:");
+            let soNgayMuon = parseInt(prompt("Số ngày mượn ( 1 - 30 ):"));
+            if (soNgayMuon > 14) {
+                alert("Cảnh báo: Thời gian mượn vượt quy định (tối đa 14 ngày)");
+            } else {
+                alert("Mượn thành công");
+            }
+            tongLuotMuon++;
+        }
+        console.log(`
+        --- Thống kê ---
+        Tổng số lượt mượn: ${tongLuotMuon}
+        `);
+    </script>
+</body>
+</html>

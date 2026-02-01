@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Kiểm kê sách</title>
+</head>
+<body>
+    <h2>Chương trình kiểm kê sách</h2>
+
+    <script>
+        let tongSoSach = 0;
+        let soSachMat = 0;
+        let soSachHetHang = 0;
+        let soSachTonKhoNhieu = 0;
+        let soSachTonKhoBinhThuong = 0;
+
+        while (true) {
+            let luaChon = prompt("Tiếp tục kiểm kê sách tiếp theo? (có/không)").toLowerCase();
+            if (luaChon === null) break;
+
+            if (luaChon === "không") {
+                break;
+            }
+
+            if (luaChon !== "có") {
+                alert("Vui lòng nhập 'có' hoặc 'không'");
+                continue;
+            }
+
+            let maSach;
+            do {
+                maSach = prompt("Mã sách (không được để trống):");
+                if (!maSach) {
+                    alert("Mã sách không được để trống!");
+                }
+            } while (!maSach);
+
+            let tenSach = prompt("Tên sách:");
+            let soLuong;
+            do {
+                soLuong = parseInt(prompt("Số lượng thực tế trong kho (>= 0):"));
+                if (isNaN(soLuong) || soLuong < 0) {
+                    alert("Số lượng không hợp lệ, vui lòng nhập lại!");
+                }
+            } while (isNaN(soLuong) || soLuong < 0);
+
+            let tinhTrang;
+            do {
+                tinhTrang = parseInt(prompt("Tình trạng sách:\n1 - Bình thường\n2 - Mất"));
+                if (tinhTrang !== 1 && tinhTrang !== 2) {
+                    alert("Vui lòng nhập 1 hoặc 2!");
+                }
+            } while (tinhTrang !== 1 && tinhTrang !== 2);
+            if (tinhTrang === 2) {
+                console.log(`Sách ${maSach}: Sách mất`);
+                soSachMat++;
+            } else if (soLuong === 0) {
+                console.log(`Sách ${maSach}: Sách hết hàng`);
+                soSachHetHang++;
+            } else if (soLuong >= 10) {
+                console.log(`Sách ${maSach}: Sách tồn kho nhiều`);
+                soSachTonKhoNhieu++;
+            } else {
+                console.log(`Sách ${maSach}: Sách tồn kho bình thường`);
+                soSachTonKhoBinhThuong++;
+            }
+            tongSoSach++;
+        }
+        console.log("=== BÁO CÁO KIỂM KÊ ===");
+        console.log(`Tổng số sách đã kiểm kê: ${tongSoSach} cuốn`);
+        console.log(`Số sách mất: ${soSachMat} cuốn`);
+        console.log(`Số sách hết hàng: ${soSachHetHang} cuốn`);
+        console.log(`Số sách tồn kho nhiều: ${soSachTonKhoNhieu} cuốn`);
+        console.log(`Số sách tồn kho bình thường: ${soSachTonKhoBinhThuong} cuốn`);
+    </script>
+</body>
+</html>
